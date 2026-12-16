@@ -647,7 +647,7 @@ class Ears:
         # ("bug boundary"). For more accuracy set ULTRON_DESKTOP_STT=small (about 4x slower on CPU).
         segs, _ = stt.transcribe(
             audio,
-            language="en",
+            language="pt",
             beam_size=5,
             vad_filter=True,
             initial_prompt=_STT_HINTS,
