@@ -505,7 +505,7 @@ class Ears:
 
         # No ready-made offline "Ultron" detector exists, so a tiny Whisper model checks the
         # first moment of every burst of speech (~0.3 s on an idle CPU), then base.en hears the rest.
-        wake = WhisperModel("tiny.en", device="cpu", compute_type="int8", cpu_threads=2)
+        wake = WhisperModel("tiny", device="cpu", compute_type="int8", cpu_threads=2)
         stt = WhisperModel(
             os.environ.get("ULTRON_DESKTOP_STT", "base.en"),
             device="cpu",
@@ -517,7 +517,7 @@ class Ears:
     def is_wake(wake, audio: np.ndarray) -> bool:
         segs, _ = wake.transcribe(
             audio,
-            language="en",
+            language="pt",
             beam_size=1,
             hotwords="Ultron",
             without_timestamps=True,
