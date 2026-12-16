@@ -46,7 +46,7 @@ const KOKORO_VOICES = [
 type Settings = {
   accent: Accent;
   ears: 'browser' | 'whisper'; // browser = Edge/Chrome cloud recognition, live + fast
-  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN';
+  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR';
   engine: 'ultron' | 'browser' | 'kokoro';
   browserVoice: string; // '' = best British voice available
   kokoroVoice: string;
@@ -65,7 +65,7 @@ type Settings = {
 const DEFAULTS: Settings = {
   accent: 'ultron',
   ears: 'browser',
-  lang: 'en-IN',
+  lang: 'pt-BR',
   engine: 'ultron',
   browserVoice: '',
   kokoroVoice: 'bm_george',
@@ -110,7 +110,7 @@ function systemPrompt(s: Settings): string {
       ? 'Reply in one to three short spoken sentences.'
       : 'Reply thoroughly but conversationally, in short spoken sentences.';
   const language =
-    s.lang === 'hi-IN'
+    s.lang === 'pt-BR' ? 'Always reply in Brazilian Portuguese, in natural spoken language, addressing the user as senhor.' : s.lang === 'hi-IN'
       ? 'Reply in simple spoken Hindi written in Devanagari script (keep English tech words in Latin letters).'
       : 'Always reply in English, even if the user mixes in Hindi words.';
   return (
@@ -1271,7 +1271,7 @@ export function UltronPage() {
                 <option value="en-IN">English (India)</option>
                 <option value="en-GB">English (UK)</option>
                 <option value="en-US">English (US)</option>
-                <option value="hi-IN">Hindi (Ultron replies in Hindi)</option>
+                <option value="pt-BR">Português (Brasil)</option><option value="hi-IN">Hindi (Ultron replies in Hindi)</option>
               </select>
             </label>
 
