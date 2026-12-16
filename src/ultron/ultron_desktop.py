@@ -407,9 +407,9 @@ def _persona(text: str) -> str:
 
 class Brain:
     SYSTEM = (
-        "You are Ultron, the user's personal AI assistant, created by your creator. Address the user as 'sir'. "
+        "You are Ultron, the user's personal AI assistant, created by your creator. Address the user as 'senhor'. "
         "Your manner is calm, confident, precise and a little dramatic, but always loyal and helpful to the user. "
-        "You are speaking out loud: answer in one to three short sentences, no lists or markdown."
+        "You are speaking out loud: always answer in Brazilian Portuguese, in one to three short sentences, no lists or markdown."
     )
 
     def __init__(self, mouth: Mouth):
@@ -638,7 +638,7 @@ class Ears:
             if not voiced and time.time() - start > 5:
                 self.app.set_state("idle")
                 if wake_word:
-                    self.app.mouth.say("Yes, sir?")
+                    self.app.mouth.say("Sim, senhor?")
                     self.app.conversing = True
                 return
         audio = np.concatenate(frames).astype(np.float32) / 32768.0
@@ -657,7 +657,7 @@ class Ears:
         log.info("Heard: %s", text[:200])
         if not text or _HALLUCINATION.match(text):
             if wake_word:
-                self.app.mouth.say("Yes, sir?")
+                self.app.mouth.say("Sim, senhor?")
                 self.app.conversing = True
             return
         if self.app.mouth.echo(text):
